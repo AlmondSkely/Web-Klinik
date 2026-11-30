@@ -329,6 +329,9 @@ function setupFacilityGallery() {
     const item = CLINIC_CONFIG.gallery[currentIndex];
     if (!item) return;
 
+    // Hanya gambar lokal dari assets/images yang boleh ditampilkan.
+    if (!/^assets\/images\/[\w.-]+\.(jpe?g|png|webp)$/i.test(String(item.src))) return;
+
     modalImg.src = item.src;
     modalImg.width = item.width;
     modalImg.height = item.height;
@@ -417,12 +420,20 @@ function setupBookingForm() {
     const sessionSelect = document.getElementById("booking-session");
     const notesInput = document.getElementById("booking-notes");
 
-    const name = nameInput ? nameInput.value.trim() : "";
-    const age = ageInput ? ageInput.value.trim() : "";
-    const category = categorySelect ? categorySelect.value : "Pasien Dewasa";
-    const service = serviceSelect ? serviceSelect.value : "";
-    const session = sessionSelect ? sessionSelect.value : "";
-    const notes = notesInput ? notesInput.value.trim() : "";
+    // Bersihkan teks: buang karakter kontrol, tanda < >, dan penanda format WhatsApp, lalu batasi panjangnya.
+    const sanitize = (value, maxLength) =>
+      String(value)
+        .replace(/[\u0000-\u001F\u007F<>*_~`]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, maxLength);
+
+    const name = nameInput ? sanitize(nameInput.value, 100) : "";
+    const age = ageInput ? String(ageInput.value).trim() : "";
+    const category = categorySelect ? sanitize(categorySelect.value, 100) : "Pasien Dewasa";
+    const service = serviceSelect ? sanitize(serviceSelect.value, 100) : "";
+    const session = sessionSelect ? sanitize(sessionSelect.value, 100) : "";
+    const notes = notesInput ? sanitize(notesInput.value, 500) : "";
 
     if (!name || name.length < 2) {
       if (errorBox && errorText) {
@@ -433,7 +444,7 @@ function setupBookingForm() {
       return;
     }
 
-    if (age && (Number(age) < 0 || Number(age) > 120)) {
+    if (age && (!/^\d{1,3}$/.test(age) || Number(age) > 120)) {
       if (errorBox && errorText) {
         errorText.textContent = "Usia pasien harus berada di antara 0 sampai 120 tahun.";
         errorBox.hidden = false;
@@ -456,6 +467,9 @@ function setupBookingForm() {
     ];
 
     const waUrl = `https://wa.me/${CLINIC_CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+
+    // Pastikan tujuan hanya WhatsApp resmi.
+    if (!waUrl.startsWith("https://wa.me/")) return;
 
     if (loadingBox) loadingBox.hidden = false;
 
