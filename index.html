@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.google.com; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Praktek Dokter Mandiri dr. Suwanda Hendrawan, MARS | Klinik Cikarang Selatan</title>
   <meta name="description" content="Informasi resmi Praktek Dokter Mandiri dr. Suwanda Hendrawan, MARS (SIP.KS.08/5422/DPMPTSP/DU/2024) di Desa Cibatu, Cikarang Selatan, Kab. Bekasi. Melayani Pemeriksaan Dewasa, Anak, One Day Care (ODC), Nebulizer, Suntik KB, dan Sunat Modern 2027." />
 
@@ -687,7 +689,7 @@
               <div class="form-row-two">
                 <div class="form-field">
                   <label for="booking-name" class="form-label">Nama Lengkap Pasien (Wajib)</label>
-                  <input type="text" id="booking-name" name="patient_name" class="form-input" required placeholder="Masukkan nama lengkap pasien" autocomplete="name" />
+                  <input type="text" id="booking-name" name="patient_name" class="form-input" required maxlength="100" placeholder="Masukkan nama lengkap pasien" autocomplete="name" />
                 </div>
                 <div class="form-field">
                   <label for="booking-age" class="form-label">Usia (Tahun)</label>
@@ -730,7 +732,7 @@
 
               <div class="form-field">
                 <label for="booking-notes" class="form-label">Keluhan Utama atau Catatan Kunjungan</label>
-                <textarea id="booking-notes" name="patient_notes" rows="3" class="form-textarea" placeholder="Tuliskan keluhan singkat atau tujuan pemeriksaan Anda di sini..."></textarea>
+                <textarea id="booking-notes" name="patient_notes" rows="3" maxlength="500" class="form-textarea" placeholder="Tuliskan keluhan singkat atau tujuan pemeriksaan Anda di sini..."></textarea>
               </div>
 
               <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px 20px; font-size: 0.9375rem;">
