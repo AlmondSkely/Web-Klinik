@@ -1,6 +1,7 @@
 const CLINIC_CONFIG = {
   name: "Praktek Dokter Mandiri dr. Suwanda Hendrawan, MARS",
   whatsappNumber: "6287762780631",
+  mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.5337722886!2d107.1648263!3d-6.324797299999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e699b0040013305%3A0x62c3ec53cd134fe2!2sKlinik%20Dr.%20Suwanda%20Hendrawan!5e0!3m2!1sid!2sid!4v1795673844957!5m2!1sid!2sid",
   gallery: [
     {
       src: "assets/images/ruang-periksa-1.jpg",
@@ -39,6 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupFacilityGallery();
   setupServicePreselect();
   setupBookingForm();
+  setupMapLoader();
   setupScrollSpy();
 });
 
@@ -505,5 +507,27 @@ function setupScrollSpy() {
         link.classList.remove("active");
       }
     });
+  });
+}
+
+// Peta Google dimuat hanya setelah pengunjung menekan tombol (privasi), dan dikurung dengan sandbox.
+function setupMapLoader() {
+  const box = document.getElementById("map-box");
+  const btn = document.getElementById("load-map-btn");
+  if (!box || !btn) return;
+
+  btn.addEventListener("click", () => {
+    const url = CLINIC_CONFIG.mapEmbedUrl;
+    if (typeof url !== "string" || !url.startsWith("https://www.google.com/maps/embed?")) return;
+
+    const frame = document.createElement("iframe");
+    frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
+    frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    frame.setAttribute("allowfullscreen", "");
+    frame.setAttribute("loading", "lazy");
+    frame.setAttribute("title", "Peta lokasi Praktek Dokter Mandiri dr. Suwanda Hendrawan, Desa Cibatu, Cikarang Selatan");
+    frame.className = "map-frame";
+    frame.src = url;
+    box.replaceChildren(frame);
   });
 }
